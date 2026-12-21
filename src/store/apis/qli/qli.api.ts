@@ -7,6 +7,7 @@ import type {
   Peer,
   Proposal
 } from './qli.types'
+import normalizeProposal from './qli.utils'
 
 export const qliApi = createApi({
   reducerPath: 'qliApi',
@@ -16,13 +17,22 @@ export const qliApi = createApi({
       query: () => '/Auth/GetUser'
     }),
     getActiveProposals: build.query<Proposal[], void>({
-      query: () => '/Voting/Proposal'
+      query: () => '/Voting/Proposal',
+      transformResponse: (response: Proposal[]) => response.map(normalizeProposal)
     }),
     getEndedProposals: build.query<GetEndedProposalsResponse, void>({
-      query: () => '/Voting/History'
+      query: () => '/Voting/History',
+      transformResponse: (response: GetEndedProposalsResponse) => ({
+        ...response,
+        result: response.result.map(normalizeProposal)
+      })
     }),
     getEpochHistory: build.query<GetEpochHistoryResponse, number>({
-      query: (epoch: number) => `/Voting/EpochHistory/${epoch}`
+      query: (epoch: number) => `/Voting/EpochHistory/${epoch}`,
+      transformResponse: (response: GetEpochHistoryResponse) => ({
+        ...response,
+        result: response.result.map(normalizeProposal)
+      })
     }),
     getPeers: build.query<Peer[], void>({
       query: () => '/Public/Peers'

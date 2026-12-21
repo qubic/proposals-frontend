@@ -67,6 +67,7 @@ export interface Proposal {
   contractIndex: number
   contractName: string
   proposalIndex: number
+  numberOfOptions?: number
   proposalType: ProposalType
   transferType?: TransferType // only present if proposalType=Transfer
   transferUnit?: number // defines the unit of transfer (1 for absolute, 10000 for relative, etc.)

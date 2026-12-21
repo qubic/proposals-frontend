@@ -161,7 +161,8 @@ export default function ProposalDetailsModal({ proposal, peers }: ProposalDetail
                   {proposal.options.map((option) => (
                     <li key={option.index} className="space-y-4">
                       <p>
-                        {t('global.vote')} {option.index} = {option.label}
+                        {t('global.vote')} {option.index}
+                        {option.label && ` = ${option.label}`}
                       </p>
                       <div className="flex w-full items-center justify-between rounded-md bg-primary-80 p-10">
                         <p className="text-white">{votesCliCommands.get(option.index)}</p>

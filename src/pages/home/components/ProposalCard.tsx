@@ -96,7 +96,8 @@ function ProposalCard({ proposal, peers, submitText = 'Submit' }: Props) {
                 number: optionNum
               })}
             </dt>
-            <dt className="text-xs text-slate-500">{label}</dt>
+            {/* Keep the line height when there is no label so vote counts stay aligned */}
+            <dt className="min-h-16 text-xs text-slate-500">{label}</dt>
             <dd className="flex items-center gap-2">
               {isWinningOption(optionNum) && (
                 <CheckCircleIcon className="size-18 text-success-40" />
